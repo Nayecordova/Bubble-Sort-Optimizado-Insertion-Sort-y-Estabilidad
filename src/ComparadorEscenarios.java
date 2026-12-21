@@ -12,9 +12,14 @@ public class ComparadorEscenarios {
         MetricasOrdenamiento resBubble = bubble.ordenar(datos);
         MetricasOrdenamiento resInsertion = insertion.ordenar(datos);
 
-        System.out.println("Bubble Sort optimizado | Comparaciones: " + resBubble.getComparaciones());
+        System.out.println("Bubble Sort optimizado | Comparaciones: " + resBubble.getComparaciones()
+                + " | Movimientos: " + resBubble.getMovimientos()
+                + " | Salida: " + resBubble.resumenDatos());
 
-        System.out.println("Insertion Sort          | Comparaciones: " + resInsertion.getComparaciones());
+        System.out.println("Insertion Sort           | Comparaciones: " + resInsertion.getComparaciones()
+                + " | Movimientos: " + resInsertion.getMovimientos()
+                + " | Salida: " + resInsertion.resumenDatos());
+
         System.out.println();
     }
 }
