@@ -9,12 +9,17 @@ public class ComparadorEscenarios {
         System.out.println("=== Escenario: " + nombreEscenario + " ===");
         System.out.println("Entrada: " + Arrays.toString(datos));
 
-        MetricasOrdenamiento resBubble = bubble.ordenar(datos);
-        MetricasOrdenamiento resInsertion = insertion.ordenar(datos);
+        int[] datosBubble = datos.clone();
+        int[] datosInsertion = datos.clone();
+        MetricasOrdenamiento resBubble = bubble.ordenar(datosBubble);
+        MetricasOrdenamiento resInsertion = insertion.ordenar(datosInsertion);
 
-        System.out.println("Bubble Sort optimizado | Comparaciones: " + resBubble.getComparaciones());
+        System.out.println("Bubble Sort optimizado | Comparaciones: " + resBubble.getComparaciones()
+            + " | Salida: " + Arrays.toString(datosBubble));
 
-        System.out.println("Insertion Sort          | Comparaciones: " + resInsertion.getComparaciones());
+        System.out.println("Insertion Sort           | Comparaciones: " + resInsertion.getComparaciones()
+            + " | Salida: " + Arrays.toString(datosInsertion));
+
         System.out.println();
     }
 }
