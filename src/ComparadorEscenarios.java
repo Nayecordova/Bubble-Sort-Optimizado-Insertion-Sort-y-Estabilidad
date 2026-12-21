@@ -1,8 +1,20 @@
+import java.util.Arrays;
+
 public class ComparadorEscenarios {
 
-    // TODO 3: Ejecutar bubble.ordenar(datos) e insertion.ordenar(datos) e imprimir en dos lineas
-    // nombre, resultado, comparaciones y movimientos de cada algoritmo.
-    public void comparar(String nombreEscenario, int[] datos, BubbleSortOptimizado bubble, InsertionSort insertion) {
-        System.out.println("Escenario pendiente (TODO 3): " + nombreEscenario + " (n=" + datos.length + ")");
+    private final BubbleSortOptimizado bubble = new BubbleSortOptimizado();
+    private final InsertionSort insertion = new InsertionSort();
+
+    public void comparar(String nombreEscenario, int[] datos) {
+        System.out.println("=== Escenario: " + nombreEscenario + " ===");
+        System.out.println("Entrada: " + Arrays.toString(datos));
+
+        MetricasOrdenamiento resBubble = bubble.ordenar(datos);
+        MetricasOrdenamiento resInsertion = insertion.ordenar(datos);
+
+        System.out.println("Bubble Sort optimizado | Comparaciones: " + resBubble.getComparaciones());
+
+        System.out.println("Insertion Sort          | Comparaciones: " + resInsertion.getComparaciones());
+        System.out.println();
     }
 }
